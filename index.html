@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Analyzer (Demo Mode)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+      padding: 20px;
+      color: #333;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 15px 20px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    }
+    textarea {
+      width: 100%;
+      max-width: 700px;
+      height: 150px;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+    }
+    button {
+      background: linear-gradient(45deg, #2c3e50, #3498db);
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: linear-gradient(45deg, #1a252f, #2980b9);
+      transform: scale(1.05);
+    }
+    .results {
+      margin-top: 20px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 700px;
+    }
+    .score {
+      font-size: 18px;
+      font-weight: bold;
+      color: green;
+    }
+    ul {
+      margin: 10px 0;
+    }
+    .optimized {
+      background: #eef9ff;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 10px;
+      white-space: pre-line;
+    }
+    label {
+      font-weight: bold;
+      margin-top: 15px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌟 Resume Analyzer (Demo)</h1>
+  <label for="resume">📄 Paste Your Resume:</label>
+  <textarea id="resume" placeholder="Paste resume text here..."></textarea>
+  <label for="job">💼 Paste Job Description:</label>
+  <textarea id="job" placeholder="Paste job description here..."></textarea>
+  <button onclick="analyzeResume()">🚀 Analyze</button>
+
+  <div class="results" id="results"></div>
+
+  <script>
+    function analyzeResume() {
+      const resume = document.getElementById('resume').value.trim();
+      const job = document.getElementById('job').value.trim();
+      const resultsDiv = document.getElementById('results');
+
+      if (!resume || !job) {
+        resultsDiv.innerHTML = "<p style='color:red;'>⚠️ Please paste both resume and job description.</p>";
+        return;
+      }
+
+      // Generate mock demo results
+      const score = Math.floor(Math.random() * (95 - 60 + 1)) + 60; // random between 60-95
+      const suggestions = [
+        "Add more keywords related to data analysis (e.g., SQL, Tableau).",
+        "Highlight measurable achievements (e.g., increased efficiency by 20%).",
+        "Tailor your summary to match the job description focus areas."
+      ];
+      const optimizedResume = resume + "\n\n--- ATS Optimized Section ---\n• Optimized for keywords in job description.\n• Strengthened skills alignment.\n• Improved readability for recruiters.";
+
+      // Display results
+      resultsDiv.innerHTML = `
+        <p class="score">✅ Match Score: ${score}%</p>
+        <h3>Suggestions for Improvement:</h3>
+        <ul>${suggestions.map(s => `<li>${s}</li>`).join("")}</ul>
+        <h3>ATS Optimized Resume:</h3>
+        <div class="optimized">${optimizedResume}</div>
+      `;
+    }
+  </script>
+</body>
+</html>
